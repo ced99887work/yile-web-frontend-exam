@@ -43,6 +43,7 @@ const Content = () => {
       // 使用 replace 避免在 history 堆疊中新增一筆紀錄
       replace: true,
       // navigation 後預設會重設 scroll，這邊設為 false 避免 scroll 重置
+      resetScroll: false,
       search: (prev) => ({
         ...prev,
         page: 1,

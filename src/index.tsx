@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
 import { ThemeProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -30,11 +31,13 @@ if (!container) {
 }
 
 ReactDOM.createRoot(container).render(
-  <ThemeProvider theme={muiTheme}>
-    <QueryClientProvider client={queryClient}>
-      <DeviceProvider>
-        <RouterProvider router={router} />
-      </DeviceProvider>
-    </QueryClientProvider>
-  </ThemeProvider>,
+  <StrictMode>
+    <ThemeProvider theme={muiTheme}>
+      <QueryClientProvider client={queryClient}>
+        <DeviceProvider>
+          <RouterProvider router={router} />
+        </DeviceProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
+  </StrictMode>,
 );

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useNavigate } from '@tanstack/react-router';
 import { Box, Grid, Pagination, Skeleton, Stack } from '@mui/material';
 import { useDevice } from '@/context/DeviceProvider';
 import { composeMobileClass } from '@/utils';
@@ -6,16 +7,10 @@ import { useHome } from '../context/HomeProvider';
 import JobCard from './JobCard';
 
 const TableJobCard = () => {
+  const navigate = useNavigate({ from: '/' });
   const { isMobile } = useDevice();
-  const {
-    page,
-    setPage,
-    totalPage,
-    jobList,
-    isFetchingJobList,
-    perPage,
-    errorJobList,
-  } = useHome();
+  const { page, totalPage, jobList, isFetchingJobList, perPage, errorJobList } =
+    useHome();
 
   const gridSize = useMemo(() => {
     if (isMobile) {
@@ -32,7 +27,16 @@ const TableJobCard = () => {
   }, [isMobile]);
 
   const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
-    setPage(value);
+    navigate({
+      // 使用 replace 避免在 history 堆疊中新增一筆紀錄
+      replace: true,
+      // navigation 後預設會重設 scroll，這邊設為 false 避免 scroll 重置
+      resetScroll: false,
+      search: (prev) => ({
+        ...prev,
+        page: value,
+      }),
+    });
   };
 
   if (errorJobList) {

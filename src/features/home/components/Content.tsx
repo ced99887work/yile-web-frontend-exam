@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
 import { Box, Button, MenuItem, Stack, TextField } from '@mui/material';
 import { JobFilter } from '@/api/jobs/type';
 import { useDevice } from '@/context/DeviceProvider';
@@ -7,8 +8,9 @@ import TableJobCard from './TableJobCard';
 import { useHome } from '../context/HomeProvider';
 
 const Content = () => {
+  const navigate = useNavigate({ from: '/' });
   const { isMobile } = useDevice();
-  const { setPage, educationOptions, salaryOptions, setJobFilter } = useHome();
+  const { educationOptions, salaryOptions } = useHome();
   /**
    * 暫存搜尋條件，等點擊搜尋按鈕時，再更新 jobFilter
    * 透過 params 更新來觸發 refetch
@@ -37,8 +39,18 @@ const Content = () => {
   };
 
   const handleSearch = () => {
-    setPage(1);
-    setJobFilter(formFilter);
+    navigate({
+      // 使用 replace 避免在 history 堆疊中新增一筆紀錄
+      replace: true,
+      // navigation 後預設會重設 scroll，這邊設為 false 避免 scroll 重置
+      search: (prev) => ({
+        ...prev,
+        page: 1,
+        companyName: formFilter.company_name ?? '',
+        educationLevel: formFilter.education_level ?? 0,
+        salaryLevel: formFilter.salary_level ?? 0,
+      }),
+    });
   };
 
   return (

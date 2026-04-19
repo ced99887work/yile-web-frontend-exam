@@ -1,10 +1,3 @@
-import { useGetEducationLevelListQuery } from '@/api/educationLevelList';
-import { EducationLevel } from '@/api/educationLevelList/type';
-import { useGetJobListQuery } from '@/api/jobs';
-import { Job, JobFilter } from '@/api/jobs/type';
-import { useGetSalaryLevelListQuery } from '@/api/salaryLevelList';
-import { SalaryLevel } from '@/api/salaryLevelList/type';
-import { useDevice } from '@/context/DeviceProvider';
 import {
   createContext,
   useContext,
@@ -13,6 +6,13 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useGetEducationLevelListQuery } from '@/api/educationLevelList';
+import { EducationLevel } from '@/api/educationLevelList/type';
+import { useGetJobListQuery } from '@/api/jobs';
+import { Job, JobFilter } from '@/api/jobs/type';
+import { useGetSalaryLevelListQuery } from '@/api/salaryLevelList';
+import { SalaryLevel } from '@/api/salaryLevelList/type';
+import { useDevice } from '@/context/DeviceProvider';
 
 const PER_PAGE = 6;
 const PER_PAGE_MOBILE = 4;
@@ -29,6 +29,7 @@ type HomeContextValue = {
   refetchJobList: () => void;
   educationOptions: EducationLevel[];
   salaryOptions: SalaryLevel[];
+  errorJobList: Error | null;
 };
 
 const HomeContext = createContext<HomeContextValue | null>(null);
@@ -40,6 +41,7 @@ type HomeProviderProps = {
 export function HomeProvider({ children }: HomeProviderProps) {
   const { isMobile } = useDevice();
   const [page, setPage] = useState(1);
+  // 總頁數，要維持資料重取時分頁頁碼不會被重置使用
   const [totalPage, setTotalPage] = useState(0);
   const perPage = useMemo(
     () => (isMobile ? PER_PAGE_MOBILE : PER_PAGE),
@@ -50,6 +52,7 @@ export function HomeProvider({ children }: HomeProviderProps) {
     data: dataJobList,
     isFetching: isFetchingJobList,
     refetch: refetchJobList,
+    error: errorJobList,
   } = useGetJobListQuery({
     pre_page: perPage,
     page,
@@ -95,6 +98,7 @@ export function HomeProvider({ children }: HomeProviderProps) {
         refetchJobList,
         educationOptions: dataEducationLevelList ?? [],
         salaryOptions: dataSalaryLevelList ?? [],
+        errorJobList,
       }}
     >
       {children}

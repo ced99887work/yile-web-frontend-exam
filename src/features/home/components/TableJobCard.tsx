@@ -1,13 +1,21 @@
 import { useMemo } from 'react';
 import { Box, Grid, Pagination, Skeleton, Stack } from '@mui/material';
+import { useDevice } from '@/context/DeviceProvider';
+import { composeMobileClass } from '@/utils';
 import { useHome } from '../context/HomeProvider';
 import JobCard from './JobCard';
-import { useDevice } from '@/context/DeviceProvider';
 
 const TableJobCard = () => {
   const { isMobile } = useDevice();
-  const { page, setPage, totalPage, jobList, isFetchingJobList, perPage } =
-    useHome();
+  const {
+    page,
+    setPage,
+    totalPage,
+    jobList,
+    isFetchingJobList,
+    perPage,
+    errorJobList,
+  } = useHome();
 
   const gridSize = useMemo(() => {
     if (isMobile) {
@@ -27,8 +35,20 @@ const TableJobCard = () => {
     setPage(value);
   };
 
+  if (errorJobList) {
+    return (
+      <Box className={composeMobileClass('table-no-data', isMobile)}>
+        發生錯誤，請稍後再試
+      </Box>
+    );
+  }
+
   if (!isFetchingJobList && jobList.length === 0) {
-    return <Box>沒有資料，請重設搜尋條件。</Box>;
+    return (
+      <Box className={composeMobileClass('table-no-data', isMobile)}>
+        無資料
+      </Box>
+    );
   }
 
   return (

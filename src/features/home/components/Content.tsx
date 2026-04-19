@@ -1,10 +1,10 @@
+import { useState } from 'react';
 import { Box, Button, MenuItem, Stack, TextField } from '@mui/material';
+import { JobFilter } from '@/api/jobs/type';
+import { useDevice } from '@/context/DeviceProvider';
+import { composeMobileClass } from '@/utils';
 import TableJobCard from './TableJobCard';
 import { useHome } from '../context/HomeProvider';
-import { useEffect, useState } from 'react';
-import { JobFilter } from '@/api/jobs/type';
-import { composeMobileClass } from '@/utils';
-import { useDevice } from '@/context/DeviceProvider';
 
 const Content = () => {
   const { isMobile } = useDevice();
@@ -41,13 +41,6 @@ const Content = () => {
     setJobFilter(formFilter);
   };
 
-  useEffect(() => {
-    if (!isMobile) return;
-    setFormFilter({});
-    setPage(1);
-    setJobFilter({});
-  }, [isMobile, setJobFilter, setPage]);
-
   return (
     <Box className={composeMobileClass('home-content', isMobile)}>
       <Stack spacing={isMobile ? 1.5 : 2.5} className="items-stretch">
@@ -83,7 +76,6 @@ const Content = () => {
               }}
               select
               sx={{ width: `${(263.5 / 1336) * 100}%` }}
-              defaultValue={0}
               value={formFilter.education_level ?? 0}
               onChange={handleChangeEducationLevel}
             >
@@ -104,7 +96,6 @@ const Content = () => {
               }}
               select
               sx={{ width: `${(263.5 / 1336) * 100}%` }}
-              defaultValue={0}
               value={formFilter.salary_level ?? 0}
               onChange={handleChangeSalaryLevel}
             >

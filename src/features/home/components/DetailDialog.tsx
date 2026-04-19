@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 import {
@@ -21,27 +22,28 @@ type Props = {
 };
 const DetailDialog = ({ open, onClose, jobId }: Props) => {
   const { isMobile } = useDevice();
-  const { data, isFetching } = useGetJobQuery(jobId, { enabled: open });
+  const timestamp = useMemo(() => Date.now(), []);
+  const { data, isFetching, error } = useGetJobQuery(jobId, { enabled: open });
 
   const handleClose = () => {
     onClose();
   };
 
   return (
-    <Dialog maxWidth="md" fullWidth open={open}>
+    <Dialog maxWidth="md" fullWidth open={open} onClose={handleClose}>
       <DialogTitle className={composeMobileClass('dialog-title', isMobile)}>
         詳細資訊
       </DialogTitle>
 
       <Divider />
 
-      <DialogContent className="dialog-content">
+      <DialogContent className={composeMobileClass('dialog-content', isMobile)}>
         {isFetching && (
           <Box className="flex items-center justify-center">
             <CircularProgress aria-label="Loading…" />
           </Box>
         )}
-        {!isFetching && (
+        {!isFetching && !error && data && !Array.isArray(data) ? (
           <Stack spacing={isMobile ? 1.5 : 2.25}>
             {/* 內容標題 */}
             <Stack
@@ -75,9 +77,9 @@ const DetailDialog = ({ open, onClose, jobId }: Props) => {
                 bulletActiveClass: 'custom-swiper-bullet-active',
               }}
             >
-              {data?.companyPhoto.map((photo, index) => (
+              {(data?.companyPhoto ?? []).map((photo, index) => (
                 <SwiperSlide key={index} className="w-fit!">
-                  <img src={photo} alt="" />
+                  <img src={`${photo}?v=${timestamp}`} alt="" />
                 </SwiperSlide>
               ))}
             </Swiper>
@@ -87,18 +89,26 @@ const DetailDialog = ({ open, onClose, jobId }: Props) => {
                 工作內容
               </Box>
               <Box
-                className={composeMobileClass('content', isMobile)}
-                dangerouslySetInnerHTML={{ __html: data?.description ?? '' }}
+                className="content"
+                dangerouslySetInnerHTML={{
+                  __html: data?.description ?? '',
+                }}
               />
             </Stack>
           </Stack>
+        ) : (
+          <Box>無資料</Box>
         )}
+        {error && <Box>發生錯誤，請稍後再試</Box>}
       </DialogContent>
 
       <Divider />
 
       <DialogActions>
-        <Box className="dialog-actions" onClick={handleClose}>
+        <Box
+          className={composeMobileClass('dialog-actions', isMobile)}
+          onClick={handleClose}
+        >
           關閉
         </Box>
       </DialogActions>

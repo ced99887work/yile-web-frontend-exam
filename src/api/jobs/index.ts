@@ -15,7 +15,7 @@ export const useGetJobListQuery = (params: JobListReq) => {
   });
 };
 
-export const getJob = async (id: string): Promise<JobDetail> => {
+export const getJob = async (id: string): Promise<JobDetail | []> => {
   const { data } = await client.get(`${END_POINT.JOBS}/${id}`);
   return data;
 };

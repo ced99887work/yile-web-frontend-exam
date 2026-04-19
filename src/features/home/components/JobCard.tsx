@@ -1,9 +1,9 @@
 import { useReducer } from 'react';
 import { Box, Stack } from '@mui/material';
 import { Job } from '@/api/jobs/type';
-import { useHome } from '../context/HomeProvider';
 import { useDevice } from '@/context/DeviceProvider';
 import { composeMobileClass } from '@/utils';
+import { useHome } from '../context/HomeProvider';
 import DetailDialog from './DetailDialog';
 
 type Props = {

@@ -1,184 +1,235 @@
-# Frontend Engineer Exam
+# web-frontend-exam
 
-這是一份 Yile 前端工程師的徵才專案，會需根據規則及設計檔完成頁面需求。
+此專案為前端面試作業，主題為「前端職缺列表展示頁」。  
+使用 `Vite` 建置，並結合 `React`、`TypeScript`、`TanStack Router`、`TanStack React Query`、`MUI` 與 `MirageJS` 完成畫面切版、資料查詢、篩選互動與 mock API 串接。
 
-## ⭐️ 需求
+## 專案簡介
 
-### 框架
+此作業主要目標如下：
 
-1. 語言：Javascript
-2. Framework：
-   1. 建議使用 React.js / Next.js，使用 Vue.js 亦可接受
+- 建立可瀏覽職缺資料的首頁畫面
+- 提供公司名稱、教育程度、薪資範圍等篩選功能
+- 支援分頁與職缺詳細資訊查看
+- 在尚未串接正式後端前，以 mock API 完成前端功能驗證
 
-### CSS
+## 技術使用
 
-可以選擇以下其一或者搭配做為使用
+- `React`
+- `TypeScript`
+- `Vite`
+- `TanStack Router`
+- `TanStack React Query`
+- `MUI`
+- `Sass`
+- `MirageJS`
+- `Tailwind CSS`
+- `ESLint`
+- `Prettier`
 
-1. [Material UI](https://mui.com/material-ui/)
-2. [Sass](https://sass-lang.com/)
-3. [Tailwindcss](https://tailwindcss.com/)
+其中樣式層採混合方式處理：
 
-### Coding Style
+- `MUI`：提供 UI 元件與主題能力
+- `Sass`：負責頁面與元件的主要樣式結構
+- `Tailwind CSS`：補充部分 utility class，例如排版、對齊與間距等快速樣式調整
 
-採用 [Google Coding Style](https://google.github.io/styleguide/) 或 [Airbnb Style](https://github.com/airbnb/javascript)，我們將會審查你的程式碼是否符合風格規範
+程式碼品質與格式管理則使用：
 
-## 📝 實作描述
+- `ESLint`：負責檢查程式碼規範、潛在錯誤與可讀性問題
+- `Prettier`：負責統一程式碼格式，例如縮排、換行與空白
 
-- 請 Fork 此專案做開發
-- 根據 [Figma](https://www.figma.com/file/VcTqAK0x3JBi9nMvqN9YXJ/Web-Frontend-Developer-Exam?type=design&node-id=0%3A1&mode=design&t=EAnp3AAU1aqJ66e2-1) 實作頁面，請 `登入` 帳號才可看到實作細節
-- 若有任何優化、更好方式請自由發揮，但確保基本功能皆有達成需求
+## 1. 如何執行此專案
 
-## ✅ 提交說明
+### 環境需求
 
-1. 請將專案上傳至 Github，提交 Repositories 連結給 HR，我們將會閱讀你的程式碼
-2. 請提供一份 README 文件說明
-   1. 如何執行此專案
-   2. 專案架構、邏輯說明
-   3. 專案遇到的困難、問題及解決方法
-3. 請回傳給 HR，內容需包含 Github Repositories Link
+- `Node.js` 18 以上
+- `yarn`
 
-## 🥇 加分項目
+### 安裝與啟動
 
-- 加載資料時的過渡表現
-- 細節動畫表現
-- 部署至任一平台以供成果檢視，例如：Heroku、AWS S3、GCS、Github Page …… 等
-
-## ⚠️ 注意事項
-
-- 素材為本公司內部所有，除此次線上考使用，請勿另用他途。
-
-## ⚙️ API
-
-### Job List [GET] `/api/v1/jobs`
-
-工作列表
-
-**Parameter**
-
-| Name            | Description  |
-| --------------- | ------------ |
-| pre_page        | 每頁顯示筆數 |
-| page            | 指定頁面頁數 |
-| company_name    | 公司名稱     |
-| education_level | 教育程度 id  |
-| salary_level    | 薪資範圍 id  |
-
-**Response**
-
-```json
-{
-  "data": [
-    {
-      "id": "1",
-      "companyName": "立刻科技",
-      "jobTitle": "資深前端工程師",
-      "educationId": 4,
-      "salaryId": 3,
-      "preview": "招募經驗豐富的前端工程師，共創卓越網頁體驗！"
-    }
-  ],
-  "total": 1
-}
+```bash
+yarn
+yarn dev
 ```
 
----
+啟動後可於瀏覽器開啟 Vite 提供的本機網址（通常為 `http://localhost:5173`）。
 
-### Education Level List [GET] `/api/v1/educationLevelList`
+### 其他常用指令
 
-教育程度列表
+**lint、format 指令使用 windows 版本，mac os 需要重新調整**
 
-**Response**
-
-```json
-[
-  {
-    "id": "1",
-    "label": "國小"
-  },
-  {
-    "id": "2",
-    "label": "國中"
-  },
-  {
-    "id": "3",
-    "label": "高中"
-  },
-  {
-    "id": "4",
-    "label": "大學"
-  },
-  {
-    "id": "5",
-    "label": "碩士"
-  },
-  {
-    "id": "6",
-    "label": "博士"
-  }
-]
+```bash
+# 專案建置
+yarn build
+# 預覽打包結果
+yarn preview
+# 檢查程式碼品質
+yarn lint
+# 檢查並自動修正部分問題
+yarn lint:fix
+# 整理程式碼格式
+yarn format
+# 只檢查程式碼格式，不修改
+yarn format:check
 ```
 
----
+### 補充說明
 
-### Salary Level List [GET] `/api/v1/salaryLevelList`
+- 此專案在前端啟動時會透過 `MirageJS` 建立 mock server。
+- 因此開發階段不需要另外啟動後端服務，即可直接模擬職缺列表、篩選條件與職缺詳情 API。
+- `yarn lint` / `yarn lint:fix` 會使用 `ESLint` 檢查程式碼品質。
+- `yarn format` / `yarn format:check` 會使用 `Prettier` 檢查或整理程式碼格式。
 
-薪資範圍列表
+## 2. 專案架構、邏輯說明
 
-**Response**
+### 主要目錄
 
-```json
-[
-  {
-    "id": "1",
-    "label": "待遇面議"
-  },
-  {
-    "id": "2",
-    "label": "月薪 40,000 ~ 60,000 元"
-  },
-  {
-    "id": "3",
-    "label": "月薪 70,000 ~ 100,000 元"
-  },
-  {
-    "id": "4",
-    "label": "年薪 800,000 ~ 1,000,000 元"
-  },
-  {
-    "id": "5",
-    "label": "年薪 800,000 ~ 1,500,000 元"
-  },
-  {
-    "id": "6",
-    "label": "年薪 1,500,000 ~ 2,000,000 元"
-  },
-  {
-    "id": "7",
-    "label": "年薪 2,000,000 ~ 2,500,000 元"
-  }
-]
+```text
+src
+├── api                API 存取與 query hooks
+├── constants          mock 資料來源
+├── context            全域 context（如裝置判斷）
+├── features
+│   └── home           首頁功能模組
+│       ├── components 首頁元件
+│       └── context    首頁狀態管理
+├── routes             路由頁面
+├── server             MirageJS mock server
+├── styles             全域與頁面樣式
+├── theme              MUI 主題設定
+└── utils              共用工具函式
 ```
 
----
+### 畫面與資料流程
 
-### Job [GET] `/api/v1/jobs/:id`
+1. 專案由 `src/index.tsx` 進入，初始化 `MirageJS` mock server，並掛載 MUI、React Query、Router 與裝置判斷相關 Provider。
+2. 首頁路由位於 `src/routes/index.tsx`，頁面主要由背景區與內容區組成。
+3. `HomeProvider` 負責集中管理首頁狀態，包含：
+   - 目前頁碼
+   - 每頁筆數
+   - 篩選條件
+   - 總頁數
+   - 職缺列表資料
+   - 教育程度與薪資篩選選單資料
+4. `Content` 元件管理使用者輸入的搜尋條件，按下搜尋後才將條件正式寫入 `HomeProvider`，避免每次輸入都重新請求資料。
+5. API 透過 `src/api/` 中的 hooks 呼叫，並交由 `React Query` 管理快取與請求狀態。
+6. `src/server/index.ts` 以 `MirageJS` 模擬以下資料：
+   - 職缺列表
+   - 教育程度選單
+   - 薪資範圍選單
+   - 單筆職缺詳情
+7. 樣式部分同時載入 `src/styles/tailwind.css` 與 `src/styles/index.sass`，表示專案以 `Tailwind CSS` 輔助 utility class，並搭配 `Sass` 管理整體頁面樣式。
 
-單一工作資訊
+### 核心設計邏輯與實作考量
 
-**Response**
+#### 1. 首頁狀態集中管理
 
-```json
-{
-  "id": "6",
-  "description": "<h1>貨運操作員</h1><h2>工作地點：公司總部 - 台北市</h2><h2>職責與要求</h2><ul><li>負責倉儲內的物品搬運、分裝、包裝及出貨作業，確保貨物的準確性和完整性。<br />遵循公司的作業流程和安全規範，保障倉庫內的工作環境。<br />與團隊成員合作，確保倉儲操作的順暢進行。<br />需具備基本的電腦操作能力，能使用相關SaaS系統進行庫存管理。<br />需要有良好的溝通協調能力，能有效地與其他部門合作，確保整體物流運作的協調性。<br />對倉儲物流行業有興趣，願意學習並接受公司提供的培訓。</li></ul><h2>資格</h2><ul><li>至少高中畢業，具備相關物流或倉儲操作經驗者優先考慮。<br />具有貨運相關證照者尤佳。<br />對工作積極負責，有良好的工作態度和團隊協作精神。<br />願意接受輪班工作，能夠適應倉儲作業的體力需求。</li></ul><h2>我們提供</h2><ul><li>充滿挑戰性的工作環境，與國際化的專業團隊一同合作。<br />完善的培訓體系，協助您提升相關技能和知識。<br />良好的晉升機會，公司快速發展將為您提供更多職涯發展空間。<br />公司福利包括勞健保、團體保險、員工餐飲補助等。</li></ul><p>如果您渴望挑戰自我，想要加入一個充滿活力和機會的團隊，請將您的履歷寄至 <a href=\"mailto:hr@jenjanlogistics.com\">hr@jenjanlogistics.com</a>，我們期待與您攜手共創物流行業的未來。<br /><br />【JenJan真站電商衛星倉儲物流】期待您的加入！</p>",
-  "companyPhoto": [
-    "https://picsum.photos/250/150",
-    "https://picsum.photos/250/150",
-    "https://picsum.photos/250/150",
-    "https://picsum.photos/250/150",
-    "https://picsum.photos/250/150"
-  ],
-  "jobTitle": "廚師助手",
-  "companyName": "餐飲樂活"
-}
+首頁的分頁、篩選與資料清單不分散在多個元件中，而是統一由 `HomeProvider` 管理，讓元件之間可以共用狀態，減少 props 層層傳遞。
+
+#### 2. 篩選條件延後提交
+
+搜尋欄位先寫入暫存的 `formFilter`，只有在使用者按下「條件搜尋」時，才更新實際查詢用的 `jobFilter`。這樣可以避免使用者每輸入一個字就重新打 API。
+
+#### 3. 響應式頁面處理
+
+專案使用 `DeviceProvider` 統一判斷是否為行動裝置，並依不同裝置切換每頁顯示筆數與部分版面呈現方式。
+
+#### 4. 前後端解耦的開發方式
+
+在尚未串接真實後端前，先用 `MirageJS` 模擬 API 回傳資料與篩選邏輯，讓前端可以先完成互動流程、畫面與狀態管理。
+
+### 目前完成功能
+
+- 職缺列表顯示
+- 公司名稱 / 教育程度 / 薪資範圍篩選
+- 分頁切換
+- 職缺詳細內容顯示
+- 桌機 / 行動裝置基本響應式呈現
+- mock API 資料串接
+
+## 3. 專案遇到的困難、問題及解決方法
+
+以下區塊預留給後續補充，可依實際開發經驗、技術取捨或實作過程中的調整填寫：
+
+### 困難 / 問題 1
+
+- 問題描述：
+- 影響範圍：
+- 解決方法：
+- 最後結果：
+
+### 困難 / 問題 2
+
+- 問題描述：
+- 影響範圍：
+- 解決方法：
+- 最後結果：
+
+### 困難 / 問題 3
+
+- 問題描述：
+- 影響範圍：
+- 解決方法：
+- 最後結果：
+
+## 4. 使用流程說明
+
+1. 使用者開啟首頁後，專案會先在 `src/index.tsx` 初始化 `MirageJS` mock server，並掛載 Router、React Query、MUI 與裝置判斷 Provider。
+2. `HomeProvider` 建立首頁所需狀態，包含目前頁碼、每頁筆數、篩選條件、總頁數與職缺列表資料，並同步請求教育程度與薪資篩選選單。
+3. 使用者在 `Content` 輸入公司名稱、教育程度與薪資範圍時，資料會先暫存在 `formFilter`，不會立即重新請求列表。
+4. 按下「條件搜尋」後，`Content` 會先將頁碼重設為第 1 頁，再把條件提交給 `HomeProvider`，由 React Query 依新參數重新取得職缺列表。
+5. `TableJobCard` 依請求狀態顯示骨架畫面、無資料提示或職缺卡片列表，並在下方提供分頁元件切換頁數。
+6. 使用者點擊卡片中的「查看細節」後，`DetailDialog` 才會啟用單筆職缺 API，顯示公司資訊、圖片輪播與工作內容。
+
+## 5. 元件責任切分與資料流圖
+
+### 元件責任切分
+
+- `src/routes/index.tsx`：首頁路由入口，組合背景區與內容區，並包住 `HomeProvider`
+- `src/features/home/context/HomeProvider.tsx`：集中管理首頁列表、分頁、篩選條件與選單資料
+- `src/features/home/components/Content.tsx`：負責搜尋表單輸入與送出搜尋條件
+- `src/features/home/components/TableJobCard.tsx`：負責列表排版、loading skeleton、空狀態與分頁控制
+- `src/features/home/components/JobCard.tsx`：顯示單張職缺卡片，並觸發詳細資訊 Dialog
+- `src/features/home/components/DetailDialog.tsx`：載入與顯示單筆職缺詳細內容
+- `src/features/home/components/Background.tsx`：首頁背景視覺與滑鼠互動效果
+- `src/api/*`：封裝各 API 與 React Query hooks
+
+### 資料流圖
+
+```text
+使用者操作篩選條件
+        |
+        v
+Content(formFilter 暫存)
+        |
+        | 點擊「條件搜尋」
+        v
+HomeProvider(jobFilter / page / perPage)
+        |
+        v
+React Query hooks (src/api/*)
+        |
+        v
+MirageJS mock API (/api/v1/*)
+        |
+        v
+HomeProvider 整理結果
+        |
+        v
+TableJobCard -> JobCard -> DetailDialog
 ```
+
+## 6. 已知限制與未來優化方向
+
+### 已知限制
+
+- 目前資料來源為 `MirageJS` mock server，尚未串接真實後端，因此尚未涵蓋實際 API 錯誤碼、權限驗證與網路延遲策略。
+- 搜尋條件目前只存在前端狀態中，重新整理頁面後不會保留，也尚未同步到 URL query string。
+- `DetailDialog` 使用 `dangerouslySetInnerHTML` 顯示工作內容；若後續改接真實後端，需增加 HTML sanitize 機制。
+- `lint` 與 `format` 指令目前以 Windows 執行方式為主，跨平台腳本可再進一步調整。
+
+### 未來優化方向
+
+- 串接正式後端 API，並補上錯誤處理、retry 策略與 loading / empty / error 的完整互動流程。
+- 將搜尋條件與分頁同步到路由參數，提升可分享性與重新整理後的狀態保留能力。
+- 補上單元測試與元件測試，優先涵蓋篩選條件提交、分頁切換與詳細資訊 Dialog 開啟流程。
+- 針對行動裝置與桌機版面持續微調樣式，讓混合使用的 `MUI`、`Sass` 與 `Tailwind CSS` 更一致。

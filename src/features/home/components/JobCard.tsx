@@ -1,4 +1,4 @@
-import { useReducer } from 'react';
+import { useState } from 'react';
 import { Box, Stack } from '@mui/material';
 import { Job } from '@/api/jobs/type';
 import { useDevice } from '@/context/DeviceProvider';
@@ -12,10 +12,14 @@ type Props = {
 const JobCard = ({ job }: Props) => {
   const { isMobile } = useDevice();
   const { educationOptions, salaryOptions } = useHome();
-  const [isOpened, trigger] = useReducer((state: boolean) => !state, false);
+  const [isOpened, setIsOpened] = useState(false);
 
   const handleDetail = () => {
-    trigger();
+    setIsOpened(true);
+  };
+
+  const handleCloseDetail = () => {
+    setIsOpened(false);
   };
 
   return (
@@ -60,7 +64,11 @@ const JobCard = ({ job }: Props) => {
         </Box>
       </Stack>
 
-      <DetailDialog open={isOpened} onClose={trigger} jobId={job.id} />
+      <DetailDialog
+        open={isOpened}
+        onClose={handleCloseDetail}
+        jobId={job.id}
+      />
     </Box>
   );
 };
